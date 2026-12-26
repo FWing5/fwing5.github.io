@@ -306,7 +306,7 @@ button:focus-visible { outline: 3px solid #417aac; outline-offset: 2px; }
   box-shadow: 0 5px 15px #132d4b30, 0 2px 4px #132d4b14;
 }
 #btnOpenFeedback svg { width: 22px; height: 22px; }
-#feedbackDialog {
+#feedbackDialog, #shuffleDialog {
   width: min(492px, calc(100vw - 24px));
   max-width: none;
   max-height: calc(100dvh - 24px);
@@ -317,7 +317,13 @@ button:focus-visible { outline: 3px solid #417aac; outline-offset: 2px; }
   box-shadow: 0 16px 50px #1523312e;
   padding: 16px clamp(16px, 4vw, 24px) 22px;
 }
-#feedbackDialog::backdrop, #annotationDialog::backdrop { background: #121f306b; }
+#feedbackDialog::backdrop, #shuffleDialog::backdrop, #annotationDialog::backdrop { background: #121f306b; }
+#shuffleDialog { width: min(380px, calc(100vw - 32px)); padding: 22px; }
+#shuffleTitle { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; }
+#shuffleTitle svg { color: var(--accent); }
+#shuffleHint { margin: 12px 0 20px; color: var(--ink-secondary); line-height: 1.75; text-wrap: pretty; }
+.shuffle-actions { display: flex; gap: 10px; }
+.shuffle-actions .btn { flex: 1; min-height: 44px; font-size: 14px; border-radius: 12px; }
 .feedback-heading {
   display: flex;
   align-items: center;

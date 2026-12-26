@@ -1,6 +1,6 @@
-import { viewerIcon } from './viewer-icons.js?v=1d40e61c085c';
-import { createViewerThumbnail } from './viewer-thumbnails.js?v=1d40e61c085c';
-import { initAnnotationEditor } from './annotation-editor.js?v=1d40e61c085c';
+import { viewerIcon } from './viewer-icons.js?v=cbac1bf59a18';
+import { createViewerThumbnail } from './viewer-thumbnails.js?v=cbac1bf59a18';
+import { initAnnotationEditor } from './annotation-editor.js?v=cbac1bf59a18';
 
 const $ = id => document.getElementById(id);
 
@@ -111,6 +111,10 @@ export function initViewer(store) {
   const shuffle = $('btnShuffleUnlocked');
   shuffle.prepend(viewerIcon('shuffle'));
   shuffle.setAttribute('aria-label', shuffle.title);
+  shuffle.setAttribute('aria-haspopup', 'dialog');
+  shuffle.setAttribute('aria-controls', 'shuffleDialog');
+  $('shuffleTitle').prepend(viewerIcon('shuffle'));
+  $('cancelShuffle').onclick = () => $('shuffleDialog').close();
   const open = $('btnOpenFeedback'), dialog = $('feedbackDialog'), close = $('btnCloseFeedback');
   const editor = initAnnotationEditor();
   open.prepend(viewerIcon('message'));

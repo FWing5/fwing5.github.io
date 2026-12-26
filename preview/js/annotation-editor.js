@@ -1,7 +1,7 @@
-import { GRID, INKS, MAX_POINTS, MAX_STROKES, drawAnnotations } from './annotations.js?v=1d40e61c085c';
-import { renderCompositeToCanvas } from './renderer.js?v=1d40e61c085c';
-import { encodeSelectionState } from './state.js?v=1d40e61c085c';
-import { viewerIcon } from './viewer-icons.js?v=1d40e61c085c';
+import { GRID, INKS, MAX_POINTS, MAX_STROKES, drawAnnotations } from './annotations.js?v=cbac1bf59a18';
+import { renderCompositeToCanvas } from './renderer.js?v=cbac1bf59a18';
+import { encodeSelectionState } from './state.js?v=cbac1bf59a18';
+import { viewerIcon } from './viewer-icons.js?v=cbac1bf59a18';
 
 const $ = id => document.getElementById(id);
 

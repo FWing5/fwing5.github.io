@@ -1,22 +1,22 @@
-import { STUDIO_CONFIG } from '../config.js?v=1d40e61c085c';
+import { STUDIO_CONFIG } from '../config.js?v=cbac1bf59a18';
 import {
   buildFeedbackText,
   buildShareStateUrl,
   createStudioStore,
   decodeSelectionState,
-} from './state.js?v=1d40e61c085c';
+} from './state.js?v=cbac1bf59a18';
 import {
   findSelectionDifferences,
   renderCompositeToCanvas,
   releaseImage,
-} from './renderer.js?v=1d40e61c085c';
+} from './renderer.js?v=cbac1bf59a18';
 import {
   fetchAndDecryptPack,
   droppedFiles,
   filesToGroupOptions,
   importFilesAsProject,
-} from './loader.js?v=1d40e61c085c';
-import { initFeedback } from './feedback.js?v=1d40e61c085c';
+} from './loader.js?v=cbac1bf59a18';
+import { initFeedback } from './feedback.js?v=cbac1bf59a18';
 
 const viewerOnly = Boolean(STUDIO_CONFIG.apiBaseUrl);
 const store = createStudioStore(viewerOnly ? { mode: 'share' } : {});
@@ -776,15 +776,22 @@ function bindEvents() {
 
   // 随机未锁定分组
   $('btnShuffleUnlocked').addEventListener('click', () => {
-    const s = store.getState();
-    let changed = 0;
-    for (const g of s.groups) {
-      if (g.locked || g.options.length === 0) continue;
-      const pick = g.options[Math.floor(Math.random() * g.options.length)];
-      store.selectOption(g.id, pick.id);
-      changed += 1;
-    }
-    showToast(changed > 0 ? '已为未锁定分组随机切换搭配' : '所有分组均已锁定');
+    const groups = store.getState().groups.filter(g => !g.locked && g.options.length);
+    if (!groups.length) return showToast('所有分组均已锁定');
+    const shuffle = () => {
+      for (const g of groups) {
+        const pick = g.options[Math.floor(Math.random() * g.options.length)];
+        store.selectOption(g.id, pick.id);
+      }
+      showToast('已为未锁定分组随机切换搭配');
+    };
+    if (!viewerOnly) return shuffle();
+    const dialog = $('shuffleDialog');
+    $('confirmShuffle').onclick = () => {
+      dialog.close();
+      shuffle();
+    };
+    dialog.showModal();
   });
 
   // 甲方备注
@@ -839,11 +846,11 @@ function bindWorkbenchActions() {
 }
 
 async function bootStudio() {
-  const workbenchExports = viewerOnly ? null : await import('./offline-exporter.js?v=1d40e61c085c');
+  const workbenchExports = viewerOnly ? null : await import('./offline-exporter.js?v=cbac1bf59a18');
   workbenchExports?.bindExports(store, showToast);
   let readAnnotations;
   if (viewerOnly) {
-    const { initViewer } = await import('./viewer.js?v=1d40e61c085c');
+    const { initViewer } = await import('./viewer.js?v=cbac1bf59a18');
     readAnnotations = initViewer(store);
   }
   store.subscribe(renderAll);
@@ -851,7 +858,7 @@ async function bootStudio() {
   const hosted = document.documentElement.dataset.cloud === 'enabled';
   if (viewerOnly || hosted) initFeedback(store, readAnnotations);
   if (hosted && !viewerOnly) {
-    const { initCloud } = await import('./cloud-ui.js?v=1d40e61c085c');
+    const { initCloud } = await import('./cloud-ui.js?v=cbac1bf59a18');
     cloud = initCloud({ store, replaceProject, toast: showToast });
   }
 

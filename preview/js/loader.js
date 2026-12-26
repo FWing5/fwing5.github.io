@@ -1,5 +1,5 @@
-import { STUDIO_CONFIG } from '../config.js?v=1d40e61c085c';
-import { decryptPackBuffer } from './pack-format.js?v=1d40e61c085c';
+import { STUDIO_CONFIG } from '../config.js?v=cbac1bf59a18';
+import { decryptPackBuffer } from './pack-format.js?v=cbac1bf59a18';
 
 const collator = new Intl.Collator('zh-Hans-CN', { numeric: true, sensitivity: 'base' });
 const IMAGE_EXT_RE = /\.(png|webp|jpe?g)$/i;

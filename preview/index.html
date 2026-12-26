@@ -8,8 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>搭配预览台 · Preview Studio</title>
-  <link rel="stylesheet" href="./styles.css?v=1d40e61c085c" />
-  <link rel="stylesheet" href="./cloud.css?v=1d40e61c085c" />
+  <link rel="stylesheet" href="./styles.css?v=cbac1bf59a18" />
+  <link rel="stylesheet" href="./cloud.css?v=cbac1bf59a18" />
 </head>
 <body>
 <main id="shareEntry" hidden>
@@ -180,6 +180,15 @@
   </section>
 </template>
 
+<dialog id="shuffleDialog" aria-labelledby="shuffleTitle" aria-describedby="shuffleHint">
+  <h2 id="shuffleTitle">要随机搭配吗？</h2>
+  <p id="shuffleHint">将为所有未锁定的分组随机选择部件。<br>已锁定的分组保持不变。</p>
+  <div class="shuffle-actions">
+    <button id="cancelShuffle" class="btn" autofocus>取消</button>
+    <button id="confirmShuffle" class="btn btn-primary">确认随机</button>
+  </div>
+</dialog>
+
 <button id="btnOpenFeedback" aria-haspopup="dialog" aria-controls="feedbackDialog" hidden>选好了，去反馈</button>
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
   <div class="feedback-heading">
@@ -233,6 +242,6 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script type="module" src="./js/app.js?v=1d40e61c085c"></script>
+  <script type="module" src="./js/app.js?v=cbac1bf59a18"></script>
 </body>
 </html>
