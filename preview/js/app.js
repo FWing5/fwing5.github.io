@@ -1,22 +1,22 @@
-import { STUDIO_CONFIG } from '../config.js?v=40751b8773df';
+import { STUDIO_CONFIG } from '../config.js?v=1ed93c9882d2';
 import {
   buildFeedbackText,
   buildShareStateUrl,
   createStudioStore,
   decodeSelectionState,
-} from './state.js?v=40751b8773df';
+} from './state.js?v=1ed93c9882d2';
 import {
   findSelectionDifferences,
   renderCompositeToCanvas,
   releaseImage,
-} from './renderer.js?v=40751b8773df';
+} from './renderer.js?v=1ed93c9882d2';
 import {
   fetchAndDecryptPack,
   droppedFiles,
   filesToGroupOptions,
   importFilesAsProject,
-} from './loader.js?v=40751b8773df';
-import { initFeedback } from './feedback.js?v=40751b8773df';
+} from './loader.js?v=1ed93c9882d2';
+import { initFeedback } from './feedback.js?v=1ed93c9882d2';
 
 const viewerOnly = Boolean(STUDIO_CONFIG.apiBaseUrl);
 const store = createStudioStore(viewerOnly ? { mode: 'share' } : {});
@@ -839,10 +839,10 @@ function bindWorkbenchActions() {
 }
 
 async function bootStudio() {
-  const workbenchExports = viewerOnly ? null : await import('./offline-exporter.js?v=40751b8773df');
+  const workbenchExports = viewerOnly ? null : await import('./offline-exporter.js?v=1ed93c9882d2');
   workbenchExports?.bindExports(store, showToast);
   if (viewerOnly) {
-    const { initViewer } = await import('./viewer.js?v=40751b8773df');
+    const { initViewer } = await import('./viewer.js?v=1ed93c9882d2');
     initViewer(store);
   }
   store.subscribe(renderAll);
@@ -850,7 +850,7 @@ async function bootStudio() {
   const hosted = document.documentElement.dataset.cloud === 'enabled';
   if (viewerOnly || hosted) initFeedback(store);
   if (hosted && !viewerOnly) {
-    const { initCloud } = await import('./cloud-ui.js?v=40751b8773df');
+    const { initCloud } = await import('./cloud-ui.js?v=1ed93c9882d2');
     cloud = initCloud({ store, replaceProject, toast: showToast });
   }
 
