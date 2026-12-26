@@ -1,5 +1,5 @@
-import { viewerIcon } from './viewer-icons.js?v=3c1234bd6568';
-import { createViewerThumbnail } from './viewer-thumbnails.js?v=3c1234bd6568';
+import { viewerIcon } from './viewer-icons.js?v=40751b8773df';
+import { createViewerThumbnail } from './viewer-thumbnails.js?v=40751b8773df';
 
 const $ = id => document.getElementById(id);
 
@@ -59,8 +59,9 @@ function mountGroup(group, store) {
   const offsets = find('.offset-row');
   const x = find('[data-axis=x]'), y = find('[data-axis=y]');
   let selected;
+  const isComparing = state => state.viewMode === 'compare-group' && state.compareGroupId === id;
   setIcon(compare, 'compare', '单独对比' + group.name);
-  compare.onclick = () => store.setViewMode('compare-group', id);
+  compare.onclick = () => store.setViewMode(isComparing(store.getState()) ? 'single' : 'compare-group', id);
   lock.onclick = () => store.toggleGroupLocked(id);
   eye.onclick = () => store.toggleGroupVisible(id);
   setIcon(move, 'move', '微调' + group.name + '的位置');
@@ -88,7 +89,10 @@ function mountGroup(group, store) {
     setIcon(eye, hidden ? 'eyeOff' : 'eye', hidden ? '显示分组' : '隐藏分组');
     lock.setAttribute('aria-pressed', String(layer.locked));
     eye.setAttribute('aria-pressed', String(!hidden));
-    compare.classList.toggle('active', state.viewMode === 'compare-group' && state.compareGroupId === id);
+    const comparing = isComparing(state);
+    compare.classList.toggle('active', comparing);
+    compare.setAttribute('aria-pressed', String(comparing));
+    compare.title = comparing ? '返回主画布' : '单独对比' + group.name;
     move.disabled = !selected;
     expand(Boolean(selected) && !offsets.hidden);
     x.value = selected?.dx || 0;

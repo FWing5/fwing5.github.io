@@ -310,10 +310,11 @@ button:focus-visible { outline: 3px solid #417aac; outline-offset: 2px; }
 }
 @media (max-width: 960px) {
   .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: 55% minmax(0, 1fr); gap: 8px; padding: 8px; }
-  .workspace:has(#compareGrid:not(.hidden)) { grid-template-rows: minmax(0, 1fr) auto; gap: 0; }
-  .workspace:has(#compareGrid:not(.hidden)) .side-pane { border: 0; background: none; height: var(--feedback-space); }
-  .workspace:has(#compareGrid:not(.hidden)) .side-pane::after { display: none; }
-  .workspace:has(#compareGrid:not(.hidden)) #tabLayers { display: none; }
+  /* 仅推荐方案占满工作区，单组对比时保留原按钮供再次点击。 */
+  #app:has(#viewComparePresetsBtn.active) .workspace { grid-template-rows: minmax(0, 1fr) auto; gap: 0; }
+  #app:has(#viewComparePresetsBtn.active) .side-pane { border: 0; background: none; height: var(--feedback-space); }
+  #app:has(#viewComparePresetsBtn.active) .side-pane::after { display: none; }
+  #app:has(#viewComparePresetsBtn.active) #tabLayers { display: none; }
   .stage-status { display: none; }
   .stage-toolbar { padding: 5px 8px; gap: 5px; }
   .stage-toolbar-left:has(.select-sm.hidden) { display: none; }

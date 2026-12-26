@@ -1,22 +1,22 @@
-import { STUDIO_CONFIG } from '../config.js?v=3c1234bd6568';
+import { STUDIO_CONFIG } from '../config.js?v=40751b8773df';
 import {
   buildFeedbackText,
   buildShareStateUrl,
   createStudioStore,
   decodeSelectionState,
-} from './state.js?v=3c1234bd6568';
+} from './state.js?v=40751b8773df';
 import {
   findSelectionDifferences,
   renderCompositeToCanvas,
   releaseImage,
-} from './renderer.js?v=3c1234bd6568';
+} from './renderer.js?v=40751b8773df';
 import {
   fetchAndDecryptPack,
   droppedFiles,
   filesToGroupOptions,
   importFilesAsProject,
-} from './loader.js?v=3c1234bd6568';
-import { initFeedback } from './feedback.js?v=3c1234bd6568';
+} from './loader.js?v=40751b8773df';
+import { initFeedback } from './feedback.js?v=40751b8773df';
 
 const viewerOnly = Boolean(STUDIO_CONFIG.apiBaseUrl);
 const store = createStudioStore(viewerOnly ? { mode: 'share' } : {});
@@ -839,10 +839,10 @@ function bindWorkbenchActions() {
 }
 
 async function bootStudio() {
-  const workbenchExports = viewerOnly ? null : await import('./offline-exporter.js?v=3c1234bd6568');
+  const workbenchExports = viewerOnly ? null : await import('./offline-exporter.js?v=40751b8773df');
   workbenchExports?.bindExports(store, showToast);
   if (viewerOnly) {
-    const { initViewer } = await import('./viewer.js?v=3c1234bd6568');
+    const { initViewer } = await import('./viewer.js?v=40751b8773df');
     initViewer(store);
   }
   store.subscribe(renderAll);
@@ -850,7 +850,7 @@ async function bootStudio() {
   const hosted = document.documentElement.dataset.cloud === 'enabled';
   if (viewerOnly || hosted) initFeedback(store);
   if (hosted && !viewerOnly) {
-    const { initCloud } = await import('./cloud-ui.js?v=3c1234bd6568');
+    const { initCloud } = await import('./cloud-ui.js?v=40751b8773df');
     cloud = initCloud({ store, replaceProject, toast: showToast });
   }
 
