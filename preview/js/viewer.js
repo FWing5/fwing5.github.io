@@ -1,6 +1,6 @@
-import { viewerIcon } from './viewer-icons.js?v=cbac1bf59a18';
-import { createViewerThumbnail } from './viewer-thumbnails.js?v=cbac1bf59a18';
-import { initAnnotationEditor } from './annotation-editor.js?v=cbac1bf59a18';
+import { viewerIcon } from './viewer-icons.js?v=26d1a63df150';
+import { createViewerThumbnail } from './viewer-thumbnails.js?v=26d1a63df150';
+import { initAnnotationEditor } from './annotation-editor.js?v=26d1a63df150';
 
 const $ = id => document.getElementById(id);
 

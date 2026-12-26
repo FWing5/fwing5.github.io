@@ -1,4 +1,4 @@
-import { base64UrlToBytes, bytesToBase64Url } from './pack-format.js?v=cbac1bf59a18';
+import { base64UrlToBytes, bytesToBase64Url } from './pack-format.js?v=26d1a63df150';
 
 function cloneSelection(sel) {
   return { ...(sel || {}) };

@@ -1,22 +1,22 @@
-import { STUDIO_CONFIG } from '../config.js?v=cbac1bf59a18';
+import { STUDIO_CONFIG } from '../config.js?v=26d1a63df150';
 import {
   buildFeedbackText,
   buildShareStateUrl,
   createStudioStore,
   decodeSelectionState,
-} from './state.js?v=cbac1bf59a18';
+} from './state.js?v=26d1a63df150';
 import {
   findSelectionDifferences,
   renderCompositeToCanvas,
   releaseImage,
-} from './renderer.js?v=cbac1bf59a18';
+} from './renderer.js?v=26d1a63df150';
 import {
   fetchAndDecryptPack,
   droppedFiles,
   filesToGroupOptions,
   importFilesAsProject,
-} from './loader.js?v=cbac1bf59a18';
-import { initFeedback } from './feedback.js?v=cbac1bf59a18';
+} from './loader.js?v=26d1a63df150';
+import { initFeedback } from './feedback.js?v=26d1a63df150';
 
 const viewerOnly = Boolean(STUDIO_CONFIG.apiBaseUrl);
 const store = createStudioStore(viewerOnly ? { mode: 'share' } : {});
@@ -75,8 +75,7 @@ async function copyText(text, successMsg) {
   }
 }
 
-function setLoading(visible, text = '正在拉取并本地解密素材包…') {
-  $('loadingText').textContent = text;
+function setLoading(visible) {
   $('loadingView').classList.toggle('hidden', !visible);
 }
 
@@ -120,7 +119,7 @@ function importProject(project) {
 
 async function loadEncryptedPack(packCode, accessKey, stateParam, baseOverride) {
   hideUnlockScreen();
-  setLoading(true, '正在下载并本地解密素材包…');
+  setLoading(true);
   try {
     const { project, revokeAll } = await fetchAndDecryptPack(packCode, accessKey, baseOverride);
     replaceProject(project, revokeAll);
@@ -141,7 +140,8 @@ async function loadEncryptedPack(packCode, accessKey, stateParam, baseOverride) 
 
     setLoading(false);
     document.title = `${project.title} · 搭配预览台`;
-    showToast(stale ? '项目已更新，旧搭配未套用。已载入最新版本。' : '解密完成，已载入搭配素材');
+    if (stale) showToast('项目已更新，旧搭配未套用。已载入最新版本。');
+    else if (!viewerOnly) showToast('解密完成，已载入搭配素材');
   } catch (err) {
     setLoading(false);
     showUnlockScreen(packCode, err.message || '解密失败，请检查访问码。');
@@ -846,11 +846,11 @@ function bindWorkbenchActions() {
 }
 
 async function bootStudio() {
-  const workbenchExports = viewerOnly ? null : await import('./offline-exporter.js?v=cbac1bf59a18');
+  const workbenchExports = viewerOnly ? null : await import('./offline-exporter.js?v=26d1a63df150');
   workbenchExports?.bindExports(store, showToast);
   let readAnnotations;
   if (viewerOnly) {
-    const { initViewer } = await import('./viewer.js?v=cbac1bf59a18');
+    const { initViewer } = await import('./viewer.js?v=26d1a63df150');
     readAnnotations = initViewer(store);
   }
   store.subscribe(renderAll);
@@ -858,7 +858,7 @@ async function bootStudio() {
   const hosted = document.documentElement.dataset.cloud === 'enabled';
   if (viewerOnly || hosted) initFeedback(store, readAnnotations);
   if (hosted && !viewerOnly) {
-    const { initCloud } = await import('./cloud-ui.js?v=cbac1bf59a18');
+    const { initCloud } = await import('./cloud-ui.js?v=26d1a63df150');
     cloud = initCloud({ store, replaceProject, toast: showToast });
   }
 

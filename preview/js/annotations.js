@@ -1,4 +1,4 @@
-import { base64UrlToBytes, bytesToBase64Url } from './pack-format.js?v=cbac1bf59a18';
+import { base64UrlToBytes, bytesToBase64Url } from './pack-format.js?v=26d1a63df150';
 
 // Keep the order stable: saved feedback uses palette and pen indices.
 export const INKS = ['#ed304c', '#ff9714', '#00a96f', '#166bff', '#953fea', '#ffffff', '#17212f'];

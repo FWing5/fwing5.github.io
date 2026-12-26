@@ -1,7 +1,7 @@
-import { STUDIO_CONFIG } from '../config.js?v=cbac1bf59a18';
-import { bytesToBase64Url } from './pack-format.js?v=cbac1bf59a18';
-import { buildFeedbackText, encodeSelectionState } from './state.js?v=cbac1bf59a18';
-import { encodeAnnotations } from './annotations.js?v=cbac1bf59a18';
+import { STUDIO_CONFIG } from '../config.js?v=26d1a63df150';
+import { bytesToBase64Url } from './pack-format.js?v=26d1a63df150';
+import { buildFeedbackText, encodeSelectionState } from './state.js?v=26d1a63df150';
+import { encodeAnnotations } from './annotations.js?v=26d1a63df150';
 
 const $ = id => document.getElementById(id);
 const utf8 = new TextEncoder();
