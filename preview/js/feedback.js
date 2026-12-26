@@ -1,6 +1,6 @@
-import { STUDIO_CONFIG } from '../config.js?v=592abd89aff8';
-import { bytesToBase64Url } from './pack-format.js';
-import { buildFeedbackText, encodeSelectionState } from './state.js';
+import { STUDIO_CONFIG } from '../config.js?v=67d6716494e6';
+import { bytesToBase64Url } from './pack-format.js?v=67d6716494e6';
+import { buildFeedbackText, encodeSelectionState } from './state.js?v=67d6716494e6';
 
 const $ = id => document.getElementById(id);
 const utf8 = new TextEncoder();
@@ -34,18 +34,20 @@ export async function submitFeedback(state) {
   });
   if (!res.ok) {
     const info = await res.json().catch(() => ({}));
-    throw new Error(info.error || '提交失败，请重试或复制文字反馈。');
+    throw new Error(info.error || '提交失败，请重试。');
   }
 }
 
 export { aes, hash, json, seal, feedbackKey };
 
 export function initFeedback(store) {
+  const open = $('btnOpenFeedback');
   const submit = $('btnSubmitFeedback');
   const result = $('submissionStatus');
   let lastSubmission;
   store.subscribe(s => {
     const available = s.mode === 'share' && s.version && s.feedbackToken && !s.packBaseOverride;
+    if (open) open.hidden = !available;
     submit.classList.toggle('hidden', !available);
     if (lastSubmission && lastSubmission !== s) {
       result.textContent = '';

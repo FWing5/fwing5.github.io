@@ -1,5 +1,5 @@
-import { STUDIO_CONFIG } from '../config.js?v=592abd89aff8';
-import { loadImageElement } from './renderer.js';
+import { STUDIO_CONFIG } from '../config.js?v=67d6716494e6';
+import { loadImageElement } from './renderer.js?v=67d6716494e6';
 
 function escapeHtml(text) {
   return String(text || '')

@@ -8,8 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>搭配预览台 · Preview Studio</title>
-  <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./cloud.css" />
+  <link rel="stylesheet" href="./styles.css?v=67d6716494e6" />
+  <link rel="stylesheet" href="./cloud.css?v=67d6716494e6" />
 </head>
 <body>
 <main id="shareEntry" hidden>
@@ -51,10 +51,10 @@
         </div>
       </div>
 
-      <div class="topbar-center" role="tablist" aria-label="预览视图">
+      <div class="topbar-center" role="group" aria-label="预览视图">
         <button id="viewSingleBtn" class="seg-btn active" data-view="single">单图预览</button>
         <button id="viewComparePresetsBtn" class="seg-btn" data-view="compare-presets">
-          方案并排 (<span id="presetCountTop">0</span>)
+          推荐方案 (<span id="presetCountTop">0</span>)
         </button>
         <button id="viewCompareGroupBtn" class="seg-btn" data-view="compare-group">单组展开对比</button>
       </div>
@@ -136,7 +136,6 @@
             <button id="btnShuffleUnlocked" class="btn btn-sm" title="保持锁定组不变，随机切换其余未锁定分组">
               随机未锁定组
             </button>
-            <button id="btnSavePresetStage" class="btn btn-sm btn-accent-soft">存为方案</button>
           </div>
         </div>
 
@@ -157,61 +156,48 @@
 
       <!-- 右侧控制面板 -->
       <aside class="side-pane">
-        <nav class="side-tabs" role="tablist">
-          <button class="side-tab active" data-tab="layers" role="tab">图层搭配</button>
-          <button class="side-tab" data-tab="presets" role="tab">
-            方案 (<span id="presetCountTab">0</span>)
-          </button>
-          <button class="side-tab" data-tab="feedback" role="tab">反馈与分享</button>
-        </nav>
 
         <!-- Tab 1: 图层搭配 -->
         <div id="tabLayers" class="side-panel">
           <div id="groupsList" class="groups-list"></div>
         </div>
 
-        <!-- Tab 2: 方案对比 -->
-        <div id="tabPresets" class="side-panel hidden">
-          <div class="preset-creator">
-            <input id="presetNameInput" class="input input-sm" type="text" placeholder="方案名称（留空自动命名 方案 A/B/C）" />
-            <button id="btnSavePresetPanel" class="btn btn-primary btn-sm">保存当前搭配</button>
-          </div>
-          <div class="preset-hint">
-            保存多套搭配后，点击顶部「方案并排」即可同尺寸并排比较，系统会自动高亮各方案之间的差异部件。
-          </div>
-          <div id="presetsList" class="presets-list"></div>
-        </div>
+        <template id="viewerGroup">
+  <section class="group-card">
+    <div class="group-head">
+      <div class="group-title-area">
+        <span class="group-name"></span>
+        <span class="group-current-label"></span>
+      </div>
+      <div class="group-tools">
+        <button class="icon-btn" data-action="compare"></button>
+        <button class="icon-btn" data-action="lock"></button>
+        <button class="icon-btn" data-action="visible"></button>
+        <button class="icon-btn" data-action="move"></button>
+      </div>
+    </div>
+    <div class="options-grid"></div>
+    <div class="offset-row" hidden>
+      <span>偏移 (px)</span>
+      <label>X <input type="number" class="offset-input" data-axis="x" step="2"></label>
+      <label>Y <input type="number" class="offset-input" data-axis="y" step="2"></label>
+      <button class="icon-btn" data-action="reset"></button>
+    </div>
+  </section>
+</template>
 
-        <!-- Tab 3: 甲方反馈与分享 -->
-        <div id="tabFeedback" class="side-panel hidden">
-          <div class="feedback-block">
-            <label for="clientNoteInput" class="field-label">甲方备注 / 调整意见</label>
-            <textarea
-              id="clientNoteInput"
-              class="textarea"
-              placeholder="例如：整体很喜欢！服装用方案 B，发型换成蜜桃双马尾，发色再浅一点。"
-            ></textarea>
-          </div>
+<button id="btnOpenFeedback" aria-haspopup="dialog" aria-controls="feedbackDialog" hidden>选好了，去反馈</button>
+<dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
+  <div class="feedback-heading">
+    <label id="feedbackTitle" for="clientNoteInput">给画师的备注</label>
+    <button id="btnCloseFeedback" class="icon-btn" aria-label="关闭反馈"></button>
+  </div>
+  <textarea id="clientNoteInput" class="textarea" rows="5" autofocus
+    placeholder="可以写下喜欢的地方或想调整的细节，也可以只提交搭配。"></textarea>
+  <span id="submissionStatus" role="status"></span>
+  <button id="btnSubmitFeedback" class="btn btn-primary hidden">提交搭配与备注给画师</button>
+</dialog>
 
-          <div class="feedback-buttons">
-            <button id="btnSubmitFeedback" class="btn btn-primary hidden">提交搭配与备注给画师</button>
-            <span id="submissionStatus" role="status"></span>
-            <button id="btnCopyFeedback" class="btn btn-primary">复制结构化文字反馈</button>
-            <button id="btnCopyStateLink" class="btn share-only">复制当前搭配状态链接</button>
-            <button id="btnExportPngSide" class="btn">导出当前合成预览图 (PNG)</button>
-            <button id="btnExportOfflineSide" class="btn">导出离线单文件 HTML</button>
-          </div>
-
-          <div id="stateLinkBox" class="link-preview-box share-only">
-            <div class="field-label">当前搭配还原链接（发回给画师点开即还原）</div>
-            <input id="stateLinkOutput" class="input input-mono" type="text" readonly />
-          </div>
-
-          <div class="feedback-preview-box">
-            <div class="field-label">将复制的反馈文本预览</div>
-            <pre id="feedbackTextPreview" class="feedback-pre"></pre>
-          </div>
-        </div>
       </aside>
     </main>
 
@@ -219,6 +205,6 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script type="module" src="./js/app.js?v=592abd89aff8"></script>
+  <script type="module" src="./js/app.js?v=67d6716494e6"></script>
 </body>
 </html>

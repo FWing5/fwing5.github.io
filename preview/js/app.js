@@ -1,24 +1,24 @@
-import { STUDIO_CONFIG } from '../config.js?v=592abd89aff8';
+import { STUDIO_CONFIG } from '../config.js?v=67d6716494e6';
 import {
   buildFeedbackText,
   buildShareStateUrl,
   createStudioStore,
   decodeSelectionState,
-} from './state.js';
+} from './state.js?v=67d6716494e6';
 import {
   exportCompositePng,
   findSelectionDifferences,
   renderCompositeToCanvas,
   releaseImage,
-} from './renderer.js';
+} from './renderer.js?v=67d6716494e6';
 import {
   fetchAndDecryptPack,
   droppedFiles,
   filesToGroupOptions,
   importFilesAsProject,
-} from './loader.js?v=592abd89aff8';
-import { buildOfflineHtml, downloadOfflineHtml } from './offline-exporter.js';
-import { initFeedback } from './feedback.js?v=592abd89aff8';
+} from './loader.js?v=67d6716494e6';
+import { buildOfflineHtml, downloadOfflineHtml } from './offline-exporter.js?v=67d6716494e6';
+import { initFeedback } from './feedback.js?v=67d6716494e6';
 
 const viewerOnly = Boolean(STUDIO_CONFIG.apiBaseUrl);
 const store = createStudioStore(viewerOnly ? { mode: 'share' } : {});
@@ -179,10 +179,11 @@ function renderTopbar(state) {
   });
 
   $('presetCountTop').textContent = String(state.presets.length);
-  $('presetCountTab').textContent = String(state.presets.length);
+  if (!viewerOnly) $('presetCountTab').textContent = String(state.presets.length);
 
   document.querySelectorAll('.seg-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === state.viewMode);
+    btn.setAttribute('aria-pressed', String(btn.dataset.view === state.viewMode));
   });
 
   const restoredBanner = $('restoredBanner');
@@ -458,6 +459,7 @@ function renderFeedbackPanel(state) {
   if (document.activeElement !== noteInput) {
     noteInput.value = state.clientNote || '';
   }
+  if (viewerOnly) return;
 
   const shareUrl = state.mode === 'share'
     ? buildShareStateUrl(window.location.href, state)
@@ -563,9 +565,13 @@ async function renderStage(state) {
   }
 
   // 多方案并排对比
-  $('stageStatusText').textContent = `方案并排对比 · 共 ${state.presets.length} 套方案（黄色标签为方案间差异项）`;
+  $('stageStatusText').textContent = viewerOnly
+    ? `推荐方案 · 共 ${state.presets.length} 套（黄色标签为差异项）`
+    : `方案并排对比 · 共 ${state.presets.length} 套方案（黄色标签为方案间差异项）`;
   if (state.presets.length === 0) {
-    grid.innerHTML = '<div class="preset-hint">暂无已保存方案，点击右上角「存为方案」保存 2 套及以上搭配即可并排对比。</div>';
+    grid.innerHTML = viewerOnly
+      ? '<div class="preset-hint">画师还没有添加推荐方案，可以先在单图预览中自由搭配。</div>'
+      : '<div class="preset-hint">暂无已保存方案，点击右上角「存为方案」保存 2 套及以上搭配即可并排对比。</div>';
     return;
   }
 
@@ -584,7 +590,7 @@ async function renderStage(state) {
 
     const applyBtn = document.createElement('button');
     applyBtn.className = 'btn btn-sm';
-    applyBtn.textContent = '载入到主画布';
+    applyBtn.textContent = viewerOnly ? '选用这套' : '载入到主画布';
     applyBtn.onclick = () => store.applyPreset(preset.id);
 
     head.appendChild(title);
@@ -620,12 +626,21 @@ async function renderStage(state) {
   }
 }
 
+const stageFields = ['groups', 'selection', 'hiddenGroups', 'presets', 'canvasBg', 'zoom', 'viewMode', 'compareGroupId'];
+let lastStage;
 function renderAll(state) {
   renderTopbar(state);
-  renderTabs(state);
-  renderGroupsPanel(state);
-  renderPresetsPanel(state);
+  if (!viewerOnly) {
+    renderTabs(state);
+    renderGroupsPanel(state);
+    renderPresetsPanel(state);
+  }
   renderFeedbackPanel(state);
+  // Typing in the viewer dialog should not redraw the canvases.
+  if (viewerOnly) {
+    if (lastStage && stageFields.every(key => lastStage[key] === state[key])) return;
+    lastStage = state;
+  }
   renderStage(state);
 }
 
@@ -783,6 +798,25 @@ function bindEvents() {
     showToast(changed > 0 ? '已为未锁定分组随机切换搭配' : '所有分组均已锁定');
   });
 
+  // 甲方备注
+  $('clientNoteInput').addEventListener('input', (e) => {
+    store.setClientNote(e.target.value);
+  });
+  if (!viewerOnly) bindWorkbenchActions();
+  bindExports();
+
+  $('btnDismissRestored').addEventListener('click', () => store.dismissRestoredBanner());
+  $('unlockForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const { packCode, stateParam, baseOverride } = parseUrlParams();
+    const key = $('unlockKeyInput').value.trim();
+    if (!key) return;
+    await loadEncryptedPack(packCode, key, stateParam, baseOverride);
+  });
+}
+
+function bindWorkbenchActions() {
+  bindImportEvents();
   // 保存方案
   $('btnSavePresetStage').addEventListener('click', () => {
     const preset = store.savePreset();
@@ -794,11 +828,6 @@ function bindEvents() {
     const preset = store.savePreset(input.value);
     input.value = '';
     showToast(`已保存「${preset.name}」`);
-  });
-
-  // 甲方备注
-  $('clientNoteInput').addEventListener('input', (e) => {
-    store.setClientNote(e.target.value);
   });
 
   // 复制结构化反馈
@@ -819,7 +848,9 @@ function bindEvents() {
     }
     copyText(shareUrl, '已复制当前搭配状态链接，点开即可 100% 还原');
   });
+}
 
+function bindExports() {
   // 导出 PNG
   const handleExportPng = async () => {
     const s = store.getState();
@@ -839,7 +870,7 @@ function bindEvents() {
     }
   };
   $('btnExportPngTop').addEventListener('click', handleExportPng);
-  $('btnExportPngSide').addEventListener('click', handleExportPng);
+  $('btnExportPngSide')?.addEventListener('click', handleExportPng);
 
   // 导出离线单文件 HTML
   const handleExportOffline = async () => {
@@ -857,30 +888,20 @@ function bindEvents() {
     }
   };
   $('btnExportOffline').addEventListener('click', handleExportOffline);
-  $('btnExportOfflineSide').addEventListener('click', handleExportOffline);
-
-  if (!viewerOnly) bindImportEvents();
-
-  // 关闭还原横幅
-  $('btnDismissRestored').addEventListener('click', () => store.dismissRestoredBanner());
-
-  // 访问码解锁表单
-  $('unlockForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const { packCode, stateParam, baseOverride } = parseUrlParams();
-    const key = $('unlockKeyInput').value.trim();
-    if (!key) return;
-    await loadEncryptedPack(packCode, key, stateParam, baseOverride);
-  });
+  $('btnExportOfflineSide')?.addEventListener('click', handleExportOffline);
 }
 
 async function bootStudio() {
+  if (viewerOnly) {
+    const { initViewer } = await import('./viewer.js?v=67d6716494e6');
+    initViewer(store);
+  }
   store.subscribe(renderAll);
   bindEvents();
   const hosted = document.documentElement.dataset.cloud === 'enabled';
   if (viewerOnly || hosted) initFeedback(store);
   if (hosted && !viewerOnly) {
-    const { initCloud } = await import('./cloud-ui.js');
+    const { initCloud } = await import('./cloud-ui.js?v=67d6716494e6');
     cloud = initCloud({ store, replaceProject, toast: showToast });
   }
 
