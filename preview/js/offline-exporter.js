@@ -1,4 +1,4 @@
-import { STUDIO_CONFIG } from '../config.js';
+import { STUDIO_CONFIG } from '../config.js?v=592abd89aff8';
 import { loadImageElement } from './renderer.js';
 
 function escapeHtml(text) {

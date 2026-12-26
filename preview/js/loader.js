@@ -1,4 +1,4 @@
-import { STUDIO_CONFIG } from '../config.js';
+import { STUDIO_CONFIG } from '../config.js?v=592abd89aff8';
 import { decryptPackBuffer } from './pack-format.js';
 
 const collator = new Intl.Collator('zh-Hans-CN', { numeric: true, sensitivity: 'base' });
@@ -39,8 +39,8 @@ export function resolvePackUrl(shortCode, overrideBase) {
     err.code = 'INVALID_CODE';
     throw err;
   }
-  if (STUDIO_CONFIG.apiOrigin) {
-    return new URL('/packs/' + cleanCode + '.enc', STUDIO_CONFIG.apiOrigin).href;
+  if (STUDIO_CONFIG.apiBaseUrl) {
+    return new URL('packs/' + cleanCode + '.enc', STUDIO_CONFIG.apiBaseUrl).href;
   }
   const base = (overrideBase || STUDIO_CONFIG.packsBaseUrl || './packs').trim();
   const page = globalThis.location?.href || 'http://localhost/';
@@ -61,7 +61,7 @@ export async function fetchAndDecryptPack(shortCode, accessKey, overrideBase) {
   try {
     response = await fetch(packUrl, {
       cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
-      redirect: STUDIO_CONFIG.apiOrigin ? 'error' : 'follow',
+      redirect: STUDIO_CONFIG.apiBaseUrl ? 'error' : 'follow',
     });
   } catch {
     const err = new Error('网络请求失败，无法下载加密素材包。');

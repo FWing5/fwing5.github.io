@@ -1,4 +1,4 @@
-import { STUDIO_CONFIG } from '../config.js';
+import { STUDIO_CONFIG } from '../config.js?v=592abd89aff8';
 import {
   buildFeedbackText,
   buildShareStateUrl,
@@ -16,11 +16,11 @@ import {
   droppedFiles,
   filesToGroupOptions,
   importFilesAsProject,
-} from './loader.js';
+} from './loader.js?v=592abd89aff8';
 import { buildOfflineHtml, downloadOfflineHtml } from './offline-exporter.js';
-import { initFeedback } from './feedback.js';
+import { initFeedback } from './feedback.js?v=592abd89aff8';
 
-const viewerOnly = Boolean(STUDIO_CONFIG.apiOrigin);
+const viewerOnly = Boolean(STUDIO_CONFIG.apiBaseUrl);
 const store = createStudioStore(viewerOnly ? { mode: 'share' } : {});
 let activeRevokeFn = null;
 let pendingUploadGroupId = null;

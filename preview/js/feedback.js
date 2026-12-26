@@ -1,4 +1,4 @@
-import { STUDIO_CONFIG } from '../config.js';
+import { STUDIO_CONFIG } from '../config.js?v=592abd89aff8';
 import { bytesToBase64Url } from './pack-format.js';
 import { buildFeedbackText, encodeSelectionState } from './state.js';
 
@@ -26,7 +26,7 @@ export async function submitFeedback(state) {
   });
   if (body.length > 16384) throw new Error('反馈过长，请精简备注或复制文字发给画师。');
   if (!/^[A-Za-z0-9_-]{22}$/.test(id)) throw new Error('分享编号无效。');
-  const url = new URL('/api/feedback/' + id, STUDIO_CONFIG.apiOrigin || location.origin);
+  const url = new URL('api/feedback/' + id, STUDIO_CONFIG.apiBaseUrl || location.href);
   const res = await fetch(url, {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Studio': '1' },
     credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
