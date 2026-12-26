@@ -1,4 +1,4 @@
-import { loadedPreview } from './loader.js?v=1ed93c9882d2';
+import { loadedPreview } from './loader.js?v=1d40e61c085c';
 
 // The loader releases these keys with the pack. Keep only small, encoded thumbnails.
 const thumbnails = new WeakMap();

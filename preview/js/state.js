@@ -1,4 +1,4 @@
-import { base64UrlToBytes, bytesToBase64Url } from './pack-format.js?v=1ed93c9882d2';
+import { base64UrlToBytes, bytesToBase64Url } from './pack-format.js?v=1d40e61c085c';
 
 function cloneSelection(sel) {
   return { ...(sel || {}) };
@@ -131,6 +131,14 @@ export function createStudioStore(initial = {}) {
       if (!decoded) return;
       update((prev) => ({
         ...prev,
+        canvasBg: decoded.canvasBg ?? prev.canvasBg,
+        groups: decoded.offsets ? prev.groups.map((g, i) => {
+          const offset = decoded.offsets[i];
+          if (!Array.isArray(offset) || offset.length !== 2 || !offset.every(Number.isFinite)) return g;
+          const [dx, dy] = offset;
+          return { ...g, options: g.options.map(o =>
+            o.id === decoded.selection[g.id] ? { ...o, dx, dy } : o) };
+        }) : prev.groups,
         selection: { ...prev.selection, ...decoded.selection },
         hiddenGroups: [...decoded.hiddenGroups],
         clientNote: decoded.note || prev.clientNote,
@@ -374,7 +382,7 @@ export function createStudioStore(initial = {}) {
 /**
  * 将当前搭配（选中部件序号、隐藏组序号及可选短备注）编码为紧凑 URL 安全字符串。
  */
-export function encodeSelectionState(state) {
+export function encodeSelectionState(state, { feedback = false } = {}) {
   const s = state.groups.map((g) => {
     const selectedId = state.selection[g.id];
     if (!selectedId) return -1;
@@ -386,8 +394,18 @@ export function encodeSelectionState(state) {
   });
   const payload = { v: 1, s };
   if (h.length > 0) payload.h = h;
-  const trimmedNote = (state.clientNote || '').trim();
-  if (trimmedNote) payload.n = trimmedNote.slice(0, 300);
+  if (feedback) {
+    // Feedback already carries the full note separately. Keep the exact layout,
+    // including a client resetting a non-zero published offset back to zero.
+    payload.bg = state.canvasBg;
+    payload.xy = state.groups.map((group, i) => {
+      const option = group.options[s[i]];
+      return option ? [option.dx, option.dy] : null;
+    });
+  } else {
+    const trimmedNote = (state.clientNote || '').trim();
+    if (trimmedNote) payload.n = trimmedNote.slice(0, 300);
+  }
 
   const bytes = new TextEncoder().encode(JSON.stringify(payload));
   return bytesToBase64Url(bytes);
@@ -425,6 +443,8 @@ export function decodeSelectionState(encoded, project) {
     return {
       selection,
       hiddenGroups,
+      offsets: Array.isArray(payload.xy) ? payload.xy : null,
+      canvasBg: ['checker', 'light', 'white', 'dark'].includes(payload.bg) ? payload.bg : null,
       note: typeof payload.n === 'string' ? payload.n : '',
     };
   } catch {

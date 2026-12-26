@@ -1,5 +1,6 @@
-import { viewerIcon } from './viewer-icons.js?v=1ed93c9882d2';
-import { createViewerThumbnail } from './viewer-thumbnails.js?v=1ed93c9882d2';
+import { viewerIcon } from './viewer-icons.js?v=1d40e61c085c';
+import { createViewerThumbnail } from './viewer-thumbnails.js?v=1d40e61c085c';
+import { initAnnotationEditor } from './annotation-editor.js?v=1d40e61c085c';
 
 const $ = id => document.getElementById(id);
 
@@ -111,6 +112,7 @@ export function initViewer(store) {
   shuffle.prepend(viewerIcon('shuffle'));
   shuffle.setAttribute('aria-label', shuffle.title);
   const open = $('btnOpenFeedback'), dialog = $('feedbackDialog'), close = $('btnCloseFeedback');
+  const editor = initAnnotationEditor();
   open.prepend(viewerIcon('message'));
   $('btnSubmitFeedback').prepend(viewerIcon('send'));
   setIcon(close, 'close', '关闭反馈');
@@ -118,6 +120,8 @@ export function initViewer(store) {
     // Show the actual selection before sending, even when browsing recommendations.
     if (store.getState().viewMode !== 'single') store.setViewMode('single');
     dialog.showModal();
+    dialog.scrollTop = 0;
+    editor.preview(store.getState());
   };
   close.onclick = () => dialog.close();
   dialog.addEventListener('click', event => {
@@ -141,4 +145,5 @@ export function initViewer(store) {
     }
     cards.forEach(({ update }, index) => update(state.groups[index], state));
   });
+  return editor.read;
 }

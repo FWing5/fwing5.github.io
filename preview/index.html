@@ -8,8 +8,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>搭配预览台 · Preview Studio</title>
-  <link rel="stylesheet" href="./styles.css?v=1ed93c9882d2" />
-  <link rel="stylesheet" href="./cloud.css?v=1ed93c9882d2" />
+  <link rel="stylesheet" href="./styles.css?v=1d40e61c085c" />
+  <link rel="stylesheet" href="./cloud.css?v=1d40e61c085c" />
 </head>
 <body>
 <main id="shareEntry" hidden>
@@ -183,13 +183,47 @@
 <button id="btnOpenFeedback" aria-haspopup="dialog" aria-controls="feedbackDialog" hidden>选好了，去反馈</button>
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
   <div class="feedback-heading">
-    <label id="feedbackTitle" for="clientNoteInput">给画师的备注</label>
-    <button id="btnCloseFeedback" class="icon-btn" aria-label="关闭反馈"></button>
+    <span id="feedbackTitle">确认搭配</span>
+    <button id="btnCloseFeedback" class="icon-btn" aria-label="关闭反馈" autofocus></button>
   </div>
-  <textarea id="clientNoteInput" class="textarea" rows="5" autofocus
+  <div class="feedback-art">
+    <canvas id="feedbackPreview" aria-label="所选搭配与标注预览"></canvas>
+    <button id="btnAnnotate" class="btn" aria-haspopup="dialog" aria-controls="annotationDialog" disabled>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 16 16.5 3.5a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4M4 16l4 4"/>
+      </svg>
+      <span>在图上标注</span>
+    </button>
+  </div>
+  <label class="feedback-label" for="clientNoteInput">给画师的备注 <span>选填</span></label>
+  <textarea id="clientNoteInput" class="textarea" rows="3"
     placeholder="可以写下喜欢的地方或想调整的细节，也可以只提交搭配。"></textarea>
   <span id="submissionStatus" role="status"></span>
-  <button id="btnSubmitFeedback" class="btn btn-primary hidden">提交搭配与备注给画师</button>
+  <button id="btnSubmitFeedback" class="btn btn-primary hidden"><span>提交搭配与备注给画师</span></button>
+</dialog>
+
+<dialog id="annotationDialog" aria-labelledby="annotationTitle">
+  <div class="annotation-bar">
+    <button class="btn" id="annotationCancel">取消</button>
+    <strong id="annotationTitle">图上标注</strong>
+    <button class="btn btn-primary" id="annotationDone">完成</button>
+  </div>
+  <div class="annotation-stage">
+    <div class="annotation-sheet">
+      <canvas id="annotationBase" aria-hidden="true"></canvas>
+      <canvas id="annotationCanvas" aria-label="在画面上拖动即可标注"></canvas>
+    </div>
+    <div id="annotationStatus" role="status"></div>
+  </div>
+  <div class="annotation-tools">
+    <div id="annotationColors" role="group" aria-label="画笔颜色"></div>
+    <div class="annotation-actions">
+      <div id="annotationPens" role="group" aria-label="画笔粗细"></div>
+      <button class="btn" id="annotationUndo" title="撤销 (Ctrl+Z)">撤销</button>
+      <button class="btn" id="annotationRedo" title="重做 (Ctrl+Shift+Z)">重做</button>
+      <button class="btn" id="annotationClear">清空</button>
+    </div>
+  </div>
 </dialog>
 
       </aside>
@@ -199,6 +233,6 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script type="module" src="./js/app.js?v=1ed93c9882d2"></script>
+  <script type="module" src="./js/app.js?v=1d40e61c085c"></script>
 </body>
 </html>

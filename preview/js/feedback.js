@@ -1,6 +1,7 @@
-import { STUDIO_CONFIG } from '../config.js?v=1ed93c9882d2';
-import { bytesToBase64Url } from './pack-format.js?v=1ed93c9882d2';
-import { buildFeedbackText, encodeSelectionState } from './state.js?v=1ed93c9882d2';
+import { STUDIO_CONFIG } from '../config.js?v=1d40e61c085c';
+import { bytesToBase64Url } from './pack-format.js?v=1d40e61c085c';
+import { buildFeedbackText, encodeSelectionState } from './state.js?v=1d40e61c085c';
+import { encodeAnnotations } from './annotations.js?v=1d40e61c085c';
 
 const $ = id => document.getElementById(id);
 const utf8 = new TextEncoder();
@@ -19,12 +20,14 @@ async function seal(key, context, value) {
 }
 
 const feedbackKey = async accessKey => aes(await hash('preview-studio/feedback/v1:' + accessKey));
-export async function submitFeedback(state) {
+export async function submitFeedback(state, strokes = []) {
   const { packCode: id, version, feedbackToken: token, accessKey } = state;
   const body = await seal(await feedbackKey(accessKey), 'feedback/' + id + '/' + version, {
-    summary: buildFeedbackText(state), selection: encodeSelectionState(state), note: state.clientNote,
+    summary: buildFeedbackText(state), selection: encodeSelectionState(state, { feedback: true }),
+    note: state.clientNote, annotations: encodeAnnotations(strokes),
   });
-  if (body.length > 16384) throw new Error('反馈过长，请精简备注或复制文字发给画师。');
+  if (body.length > 16384) throw new Error(strokes.length
+    ? '反馈过长，请精简备注或减少标注后重试。' : '反馈过长，请精简备注后重试。');
   if (!/^[A-Za-z0-9_-]{22}$/.test(id)) throw new Error('分享编号无效。');
   const url = new URL('api/feedback/' + id, STUDIO_CONFIG.apiBaseUrl || location.href);
   const res = await fetch(url, {
@@ -40,7 +43,7 @@ export async function submitFeedback(state) {
 
 export { aes, hash, json, seal, feedbackKey };
 
-export function initFeedback(store) {
+export function initFeedback(store, readAnnotations) {
   const open = $('btnOpenFeedback');
   const submit = $('btnSubmitFeedback');
   const result = $('submissionStatus');
@@ -56,12 +59,15 @@ export function initFeedback(store) {
   });
   submit.onclick = async () => {
     const s = store.getState();
+    const strokes = readAnnotations?.();
     result.textContent = '正在提交…';
     submit.disabled = true;
     try {
-      await submitFeedback(s);
+      await submitFeedback(s, strokes);
       lastSubmission = s;
-      result.textContent = store.getState() === s ? '已提交，画师可以查看你的搭配与备注。' : '已提交修改前的搭配。';
+      const current = store.getState() === s && readAnnotations?.() === strokes;
+      result.textContent = !current ? '已提交修改前的反馈。' :
+        strokes?.length ? '已提交，画师可以查看你的搭配、标注与备注。' : '已提交，画师可以查看你的搭配与备注。';
     } catch (err) {
       result.textContent = err.message;
     } finally {
