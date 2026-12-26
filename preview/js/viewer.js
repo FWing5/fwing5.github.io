@@ -1,5 +1,5 @@
-import { viewerIcon } from './viewer-icons.js?v=67d6716494e6';
-import { createViewerThumbnail } from './viewer-thumbnails.js?v=67d6716494e6';
+import { viewerIcon } from './viewer-icons.js?v=3c1234bd6568';
+import { createViewerThumbnail } from './viewer-thumbnails.js?v=3c1234bd6568';
 
 const $ = id => document.getElementById(id);
 

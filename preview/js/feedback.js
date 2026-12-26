@@ -1,6 +1,6 @@
-import { STUDIO_CONFIG } from '../config.js?v=67d6716494e6';
-import { bytesToBase64Url } from './pack-format.js?v=67d6716494e6';
-import { buildFeedbackText, encodeSelectionState } from './state.js?v=67d6716494e6';
+import { STUDIO_CONFIG } from '../config.js?v=3c1234bd6568';
+import { bytesToBase64Url } from './pack-format.js?v=3c1234bd6568';
+import { buildFeedbackText, encodeSelectionState } from './state.js?v=3c1234bd6568';
 
 const $ = id => document.getElementById(id);
 const utf8 = new TextEncoder();

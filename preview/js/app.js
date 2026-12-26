@@ -1,24 +1,22 @@
-import { STUDIO_CONFIG } from '../config.js?v=67d6716494e6';
+import { STUDIO_CONFIG } from '../config.js?v=3c1234bd6568';
 import {
   buildFeedbackText,
   buildShareStateUrl,
   createStudioStore,
   decodeSelectionState,
-} from './state.js?v=67d6716494e6';
+} from './state.js?v=3c1234bd6568';
 import {
-  exportCompositePng,
   findSelectionDifferences,
   renderCompositeToCanvas,
   releaseImage,
-} from './renderer.js?v=67d6716494e6';
+} from './renderer.js?v=3c1234bd6568';
 import {
   fetchAndDecryptPack,
   droppedFiles,
   filesToGroupOptions,
   importFilesAsProject,
-} from './loader.js?v=67d6716494e6';
-import { buildOfflineHtml, downloadOfflineHtml } from './offline-exporter.js?v=67d6716494e6';
-import { initFeedback } from './feedback.js?v=67d6716494e6';
+} from './loader.js?v=3c1234bd6568';
+import { initFeedback } from './feedback.js?v=3c1234bd6568';
 
 const viewerOnly = Boolean(STUDIO_CONFIG.apiBaseUrl);
 const store = createStudioStore(viewerOnly ? { mode: 'share' } : {});
@@ -75,15 +73,6 @@ async function copyText(text, successMsg) {
     document.body.removeChild(helper);
     showToast(successMsg);
   }
-}
-
-function triggerBlobDownload(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
 function setLoading(visible, text = '正在拉取并本地解密素材包…') {
@@ -803,7 +792,6 @@ function bindEvents() {
     store.setClientNote(e.target.value);
   });
   if (!viewerOnly) bindWorkbenchActions();
-  bindExports();
 
   $('btnDismissRestored').addEventListener('click', () => store.dismissRestoredBanner());
   $('unlockForm').addEventListener('submit', async (e) => {
@@ -850,50 +838,11 @@ function bindWorkbenchActions() {
   });
 }
 
-function bindExports() {
-  // 导出 PNG
-  const handleExportPng = async () => {
-    const s = store.getState();
-    if (!s.groups.some((g) => g.options.length > 0)) {
-      showToast('当前画布暂无图层可导出');
-      return;
-    }
-    try {
-      const blob = await exportCompositePng(s, s.selection, s.hiddenGroups, {
-        background: s.canvasBg,
-      });
-      const safeName = `${s.title || 'preview'}-搭配预览.png`.replace(/[\\/:*?"<>|]/g, '_');
-      triggerBlobDownload(blob, safeName);
-      showToast('已导出当前合成 PNG');
-    } catch (err) {
-      showToast(`导出 PNG 失败：${err.message}`);
-    }
-  };
-  $('btnExportPngTop').addEventListener('click', handleExportPng);
-  $('btnExportPngSide')?.addEventListener('click', handleExportPng);
-
-  // 导出离线单文件 HTML
-  const handleExportOffline = async () => {
-    const s = store.getState();
-    if (!s.groups.some((g) => g.options.length > 0)) {
-      showToast('请先导入或加载图层素材');
-      return;
-    }
-    showToast('正在打包离线单文件 HTML…');
-    try {
-      const res = await downloadOfflineHtml(s);
-      showToast(`已导出离线包（${(res.sizeBytes / 1024).toFixed(0)} KB），双击即可离线打开`);
-    } catch (err) {
-      showToast(`导出离线 HTML 失败：${err.message}`);
-    }
-  };
-  $('btnExportOffline').addEventListener('click', handleExportOffline);
-  $('btnExportOfflineSide')?.addEventListener('click', handleExportOffline);
-}
-
 async function bootStudio() {
+  const workbenchExports = viewerOnly ? null : await import('./offline-exporter.js?v=3c1234bd6568');
+  workbenchExports?.bindExports(store, showToast);
   if (viewerOnly) {
-    const { initViewer } = await import('./viewer.js?v=67d6716494e6');
+    const { initViewer } = await import('./viewer.js?v=3c1234bd6568');
     initViewer(store);
   }
   store.subscribe(renderAll);
@@ -901,7 +850,7 @@ async function bootStudio() {
   const hosted = document.documentElement.dataset.cloud === 'enabled';
   if (viewerOnly || hosted) initFeedback(store);
   if (hosted && !viewerOnly) {
-    const { initCloud } = await import('./cloud-ui.js?v=67d6716494e6');
+    const { initCloud } = await import('./cloud-ui.js?v=3c1234bd6568');
     cloud = initCloud({ store, replaceProject, toast: showToast });
   }
 
@@ -909,7 +858,7 @@ async function bootStudio() {
   if (!cloud && !viewerOnly) window.__PREVIEW_STUDIO__ = {
     getState: () => store.getState(),
     getMode: () => store.getState().mode,
-    exportOfflineHtml: () => buildOfflineHtml(store.getState()),
+    exportOfflineHtml: () => workbenchExports.buildOfflineHtml(store.getState()),
     getShareStateUrl: () => buildShareStateUrl(window.location.href, store.getState()),
     getFeedbackText: () => {
       const s = store.getState();
