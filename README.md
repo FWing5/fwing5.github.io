@@ -1,10 +1,15 @@
 # FWing飞 · fwing5.github.io
 
-`https://fwing5.github.io/` 个人静态主页源码。无构建依赖，纯 HTML + CSS + 原生 JS，支持中文 / 英文实时切换。
+`https://fwing5.github.io/` 个人静态主页源码。无构建依赖，纯静态 HTML + CSS + 原生 JS。
+
+## 主页版本
+
+- **当前默认首页（`index.html`）**：极简留白版本，仅居中显示头像（`assets/img/avatar.jpg`）、名字 `FWing飞` 与一行小字「这里什么也没有」，无导航与额外入口（样式位于 `assets/css/empty-home.css`）。
+- **完整双语版本（`home-full.html`）**：保留原先的自我介绍、联系方式与公开小工具列表页面（支持中英文切换，样式位于 `assets/css/main.css`），日后如需切回只需将其内容替换回 `index.html`。
 
 ## 本地预览
 
-直接双击打开 `index.html` 即可在浏览器查看桌面与移动端效果（无需启动服务器）。
+直接双击打开 `index.html`（或 `home-full.html`）即可在浏览器查看桌面与移动端效果（无需启动服务器）。
 
 ## 如何替换占位文案与新增内容
 

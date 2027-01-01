@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FWing飞 | 个人主页</title>
+  <meta name="description" content="FWing飞（@fwing5）的个人主页、联系方式与公开网页小工具集合。">
+  <meta name="theme-color" content="#0F4C5C">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F4C5C'/%3E%3Cpath d='M21 19h22v6H28v9h12v6H28v11h-7V19z' fill='%23FFFFFF'/%3E%3Ccircle cx='46' cy='46' r='5.5' fill='%23C83E75'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#about" aria-label="FWing飞">
+        <span class="brand-name" id="brand-name">FWing飞</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航" data-i18n-aria="navLabel">
+        <ul class="nav-list">
+          <li><a href="#about" data-i18n="navAbout">自我介绍</a></li>
+          <li><a href="#links" data-i18n="navLinks">联系方式</a></li>
+          <li><a href="#tools" data-i18n="navTools">小工具</a></li>
+        </ul>
+
+        <button
+          type="button"
+          id="lang-toggle"
+          class="lang-toggle"
+          aria-label="切换语言"
+        >
+          <span class="lang-option" data-lang-option="zh">中</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-option" data-lang-option="en">EN</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <!-- 板块一：自我介绍 -->
+    <section id="about" class="section section-about" aria-labelledby="about-heading">
+      <p class="eyebrow" id="profile-eyebrow">@fwing5 · fwing5.github.io</p>
+      <h1 id="about-heading" class="hero-title">FWing飞</h1>
+
+      <blockquote class="motto" id="profile-motto">
+        这里是座右铭 / 一句话个人标语
+      </blockquote>
+
+      <div class="bio-body" id="profile-bio"></div>
+
+      <ul class="tag-list" id="profile-tags" aria-label="个人标签" data-i18n-aria="tagsLabel"></ul>
+    </section>
+
+    <!-- 板块二：联系方式与个人主页链接 -->
+    <section id="links" class="section" aria-labelledby="links-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index" aria-hidden="true">01</span>
+          <h2 id="links-heading" class="section-title" data-i18n="linksTitle">联系方式与个人主页</h2>
+        </div>
+        <p class="section-desc" data-i18n="linksDesc">
+          可通过以下方式找到我，占位条目可在配置文件中随时替换。
+        </p>
+      </div>
+
+      <ul class="link-grid" id="links-list"></ul>
+    </section>
+
+    <!-- 板块三：公开小工具列表区 -->
+    <section id="tools" class="section" aria-labelledby="tools-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index" aria-hidden="true">02</span>
+          <h2 id="tools-heading" class="section-title" data-i18n="toolsTitle">公开小工具</h2>
+        </div>
+        <p class="section-desc" data-i18n="toolsDesc">
+          收录可在浏览器直接使用的轻量纯前端小工具，点开即用。
+        </p>
+      </div>
+
+      <div class="tool-grid" id="tools-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy">© 2026 FWing飞 (@fwing5)</p>
+      <p class="footer-note" data-i18n="footerNote">托管于 GitHub Pages · 纯静态极简版</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="copy-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./assets/js/site-data.js"></script>
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/home-renderer.js"></script>
+</body>
+</html>

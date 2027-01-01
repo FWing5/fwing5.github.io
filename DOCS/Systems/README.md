@@ -10,9 +10,14 @@
 | 双语切换系统 | 管理当前语言状态、持久化用户偏好、同步文档语言属性并通知订阅者重渲染 | 站点内容配置系统 | `assets/js/i18n.js` | `DOCS/Systems/i18n-system.md` |
 | 首页渲染与交互系统 | 读取配置与当前语言，安全渲染自我介绍、联系方式及公开小工具三大板块并绑定交互 | 站点内容配置系统、双语切换系统 | `assets/js/home-renderer.js` | `DOCS/Systems/home-render.md` |
 
+## 页面版本说明
+
+- `index.html`：当前对外生效的极简留白首页，纯 HTML + CSS（`assets/css/empty-home.css`）+ 头像（`assets/img/avatar.jpg`），不加载任何脚本，仅居中展示头像、名字与「这里什么也没有」。
+- `home-full.html`：保留的完整双语模块化主页版本（包含自我介绍、联系方式与公开小工具列表），复用下方三个脚本系统与 `assets/css/main.css`。
+
 ## 加载顺序约束
 
-为保证不依赖本地服务器（兼容 `file://` 双击预览与 GitHub Pages 静态托管），`index.html` 按依赖顺序以普通脚本加载，并统一挂载于 `window.SiteApp` 命名空间：
+为保证不依赖本地服务器（兼容 `file://` 双击预览与 GitHub Pages 静态托管），`home-full.html` 按依赖顺序以普通脚本加载，并统一挂载于 `window.SiteApp` 命名空间：
 
 1. `assets/js/site-data.js`
 2. `assets/js/i18n.js`
