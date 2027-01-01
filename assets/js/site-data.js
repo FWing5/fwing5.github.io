@@ -143,21 +143,21 @@
 
     tools: [
       {
-        id: "tool-template-1",
+        id: "dream",
         name: {
-          zh: "这里是小工具名称 01",
-          en: "Public Tool Name 01"
+          zh: "活字间",
+          en: "Dream · Chinese Sentence Generator"
         },
         description: {
-          zh: "这里是小工具简介：简短说明它的用途、输入和输出，方便访客一眼看懂。",
-          en: "Tool description placeholder: briefly explain what this browser tool does."
+          zh: "点一下 💤，随机拼出一句中文，留作下一场梦的开头。",
+          en: "Tap 💤 for a random Chinese sentence to start your next dream."
         },
         category: {
-          zh: "这里是工具分类",
-          en: "Category Placeholder"
+          zh: "创作灵感",
+          en: "Creative writing"
         },
-        status: "placeholder",
-        url: ""
+        status: "live",
+        url: "./dream/"
       },
       {
         id: "tool-template-2",
